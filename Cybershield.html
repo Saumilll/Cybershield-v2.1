@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberShield Toolkit — Saumil Joshi</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap');
+:root{--bg:#080b0f;--s1:#0d1117;--s2:#161b22;--border:#21262d;--text:#e6edf3;--muted:#6e7681;--green:#3fb950;--green-d:#0d4429;--blue:#58a6ff;--red:#f85149;--red-d:#490202;--yellow:#d29922;--yellow-d:#2e1f00;--mono:'JetBrains Mono',monospace;--sans:'Inter',sans-serif;--r:8px;--t:0.18s ease}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.5;min-height:100vh}
+::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:var(--s1)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+/* icons */
+.ic{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.ic svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic-14 svg{width:14px;height:14px}.ic-16 svg{width:16px;height:16px}.ic-18 svg{width:18px;height:18px}
+/* header */
+header{position:sticky;top:0;z-index:50;height:52px;background:rgba(8,11,15,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.logo{font-family:var(--mono);font-size:13px;color:var(--green);display:flex;align-items:center;gap:8px;letter-spacing:.05em}
+.logo-pulse{width:7px;height:7px;background:var(--green);border-radius:50%;animation:ping 2.4s ease-in-out infinite}
+@keyframes ping{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(63,185,80,.5)}50%{opacity:.5;box-shadow:0 0 0 6px rgba(63,185,80,0)}}
+.ver-tag{font-family:var(--mono);font-size:11px;color:var(--muted);background:var(--s2);border:1px solid var(--border);padding:3px 10px;border-radius:20px}
+/* tabs */
+.tabs-wrap{background:var(--s1);border-bottom:1px solid var(--border);padding:0 20px;overflow-x:auto;scrollbar-width:none}
+.tabs-wrap::-webkit-scrollbar{display:none}
+.tabs{display:flex;gap:0;min-width:max-content}
+.tab{background:none;border:none;color:var(--muted);font-family:var(--sans);font-size:13px;font-weight:500;padding:12px 16px;cursor:pointer;border-bottom:2px solid transparent;transition:color var(--t),border-color var(--t);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.tab:hover{color:var(--text)}.tab.active{color:var(--text);border-bottom-color:var(--green)}
+.tab .ic svg{width:14px;height:14px}
+/* layout */
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+.panel{display:none}.panel.active{display:block;animation:fadeUp .2s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.sec-head{margin-bottom:20px}
+.sec-head h2{font-size:18px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.sec-head p{color:var(--muted);font-size:13px;margin-top:5px}
+.card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:14px}
+.lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+/* inputs */
+input[type=text],input[type=password],textarea{width:100%;background:var(--s2);border:1px solid var(--border);border-radius:var(--r);color:var(--text);font-family:var(--mono);font-size:13px;padding:10px 13px;outline:none;transition:border-color var(--t)}
+input[type=text]:focus,input[type=password]:focus,textarea:focus{border-color:var(--blue)}
+textarea{resize:vertical;min-height:110px;line-height:1.6}
+.irow{display:flex;align-items:center;gap:8px}.irow input{flex:1;min-width:0}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--green);color:#000;border:none;border-radius:var(--r);font-family:var(--sans);font-size:13px;font-weight:600;padding:9px 16px;cursor:pointer;transition:opacity var(--t),transform var(--t);white-space:nowrap;user-select:none}
+.btn:hover{opacity:.85;transform:translateY(-1px)}.btn:active{transform:translateY(0)}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn-ghost{background:var(--s2);color:var(--text);border:1px solid var(--border)}.btn-ghost:hover{border-color:var(--muted)}
+.btn-sm{font-size:12px;padding:7px 13px}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+/* strength */
+.str-sec{margin-top:16px}
+.bar-track{height:4px;background:var(--s2);border-radius:2px;margin:8px 0 14px;overflow:hidden}
+.bar-fill{height:100%;border-radius:2px;transition:width .4s ease,background .4s ease;width:0}
+.str-lbl-row{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.str-txt{font-weight:600}
+.chk-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-bottom:14px}
+.chk-item{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);transition:color var(--t)}
+.chk-item.ok{color:var(--green)}
+.chk-ic{width:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.chk-ic svg{width:12px;height:12px;stroke:currentColor;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.score-bar{display:flex;align-items:center;gap:14px;background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px}
+.score-ring{width:56px;height:56px;border-radius:50%;border:3px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:16px;font-weight:600;flex-shrink:0;transition:border-color .4s,color .4s}
+.score-info h3{font-size:14px;font-weight:600}.score-info p{font-size:12px;color:var(--muted);margin-top:2px}
+.tip-box{margin-top:12px;padding:12px 14px;background:var(--s2);border:1px solid var(--border);border-radius:var(--r);font-size:12px;color:var(--muted);line-height:1.8;white-space:pre-wrap;font-family:var(--sans)}
+/* hash */
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.pill{background:var(--s2);border:1px solid var(--border);color:var(--muted);font-family:var(--mono);font-size:12px;padding:5px 13px;border-radius:20px;cursor:pointer;transition:all var(--t)}
+.pill:hover{color:var(--text);border-color:var(--muted)}.pill.active{background:rgba(88,166,255,.1);border-color:var(--blue);color:var(--blue)}
+.algo-info{font-size:12px;color:var(--muted);padding:9px 13px;background:var(--s2);border-radius:var(--r);border:1px solid var(--border);margin-bottom:14px;line-height:1.6}
+.res-block{margin-top:14px;background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;display:none}
+.res-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.res-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
+.res-val{font-family:var(--mono);font-size:12px;color:var(--green);word-break:break-all;line-height:1.7}
+.copy-btn{background:var(--s1);border:1px solid var(--border);color:var(--muted);font-size:11px;padding:4px 10px;border-radius:5px;cursor:pointer;transition:all var(--t);display:flex;align-items:center;gap:5px;white-space:nowrap}
+.copy-btn svg{width:11px;height:11px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.copy-btn:hover{color:var(--text);border-color:var(--muted)}
+/* url */
+.sig-list{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.sig-row{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;background:var(--s2);border:1px solid var(--border);border-radius:var(--r);font-size:13px}
+.sig-name{color:var(--muted);font-size:12px}
+.badge{font-family:var(--mono);font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;display:inline-flex;align-items:center;gap:5px}
+.badge svg{width:10px;height:10px;stroke:currentColor;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.b-safe{background:var(--green-d);color:var(--green)}.b-risky{background:var(--red-d);color:var(--red)}.b-warn{background:var(--yellow-d);color:var(--yellow)}.b-neutral{background:var(--s2);color:var(--muted);border:1px solid var(--border)}
+.verdict{margin-top:12px;padding:12px 16px;border-radius:var(--r);font-size:13px;font-weight:500;border:1px solid transparent;display:none;align-items:center;gap:9px}
+.verdict svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.v-safe{background:var(--green-d);border-color:var(--green);color:var(--green)}.v-warn{background:var(--yellow-d);border-color:var(--yellow);color:var(--yellow)}.v-risky{background:var(--red-d);border-color:var(--red);color:var(--red)}
+/* cipher */
+.shift-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.shift-ctrl{display:flex;align-items:center;background:var(--s2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.shift-ctrl button{background:none;border:none;color:var(--muted);width:34px;height:34px;cursor:pointer;transition:all var(--t);display:flex;align-items:center;justify-content:center}
+.shift-ctrl button:hover{background:var(--border);color:var(--text)}
+.shift-ctrl button svg{width:14px;height:14px;stroke:currentColor;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.shift-val{font-family:var(--mono);font-size:14px;color:var(--green);width:38px;text-align:center;border-left:1px solid var(--border);border-right:1px solid var(--border);padding:6px 0;user-select:none}
+.shift-hint{font-size:12px;color:var(--muted)}
+.brute-tbl{margin-top:12px;background:var(--s2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;display:none;max-height:300px;overflow-y:auto}
+.brute-row{display:flex;padding:7px 14px;border-bottom:1px solid var(--border);gap:14px;font-size:12px;font-family:var(--mono)}
+.brute-row:last-child{border-bottom:none}.brute-row:hover{background:rgba(255,255,255,.02)}
+.brute-sh{color:var(--muted);width:56px;flex-shrink:0}.brute-tx{color:var(--text);word-break:break-all}
+/* about */
+.about-hero{display:flex;align-items:center;gap:24px;background:linear-gradient(135deg,var(--s1) 0%,#0c1a2e 100%);border:1px solid var(--border);border-radius:12px;padding:28px;margin-bottom:20px}
+.avatar{width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,#1a3a5c,#0d4429);border:2px solid rgba(63,185,80,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--mono);font-size:22px;font-weight:700;color:var(--green)}
+.about-name{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
+.about-role{display:inline-flex;align-items:center;gap:6px;background:rgba(63,185,80,.1);border:1px solid rgba(63,185,80,.25);color:var(--green);font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;letter-spacing:.04em;margin-bottom:10px}
+.about-role svg{width:11px;height:11px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.about-meta{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+.about-meta-row{display:flex;align-items:center;gap:7px}
+.about-meta-row svg{width:13px;height:13px;stroke:var(--muted);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.about-bio p{font-size:13px;line-height:1.85;color:var(--muted)}
+.about-bio p span{color:var(--text)}
+.about-links{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.about-link{display:inline-flex;align-items:center;gap:8px;background:var(--s1);border:1px solid var(--border);border-radius:var(--r);color:var(--text);font-size:13px;font-weight:500;padding:9px 16px;text-decoration:none;transition:all var(--t)}
+.about-link svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.about-link.gh:hover{border-color:var(--text);color:var(--text);background:rgba(255,255,255,.04)}
+.about-link.li:hover{border-color:#0a66c2;color:#0a66c2;background:rgba(10,102,194,.08)}
+.about-link.em:hover{border-color:var(--green);color:var(--green);background:rgba(63,185,80,.06)}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.skill-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;display:flex;align-items:flex-start;gap:12px}
+.skill-ic{width:34px;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.skill-ic svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.skill-ic.gr{background:rgba(63,185,80,.12);color:var(--green)}.skill-ic.bl{background:rgba(88,166,255,.12);color:var(--blue)}.skill-ic.ye{background:rgba(210,153,34,.12);color:var(--yellow)}.skill-ic.re{background:rgba(248,81,73,.12);color:var(--red)}
+.skill-card h4{font-size:13px;font-weight:600;margin-bottom:2px}.skill-card p{font-size:12px;color:var(--muted);line-height:1.5}
+.about-footer{text-align:center;padding:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);margin-top:4px}
+.about-footer span{color:var(--green)}
+/* toast */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--s2);border:1px solid var(--green);color:var(--green);font-size:12px;font-weight:500;padding:9px 16px;border-radius:var(--r);opacity:0;transform:translateY(6px);pointer-events:none;transition:all .2s ease;z-index:999;display:flex;align-items:center;gap:7px}
+.toast svg{width:13px;height:13px;stroke:currentColor;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.toast.show{opacity:1;transform:translateY(0)}
+/* responsive */
+@media(max-width:520px){.chk-grid{grid-template-columns:1fr}.skills-grid{grid-template-columns:1fr}.about-hero{flex-direction:column;align-items:flex-start;gap:16px}.shift-row{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><div class="logo-pulse"></div>CyberShield</div>
+  <div class="ver-tag">v2.1</div>
+</header>
+
+<div class="tabs-wrap"><div class="tabs">
+  <button class="tab active" onclick="switchTab('password',this)">
+    <span class="ic ic-14"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>Password
+  </button>
+  <button class="tab" onclick="switchTab('hash',this)">
+    <span class="ic ic-14"><svg viewBox="0 0 24 24"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg></span>Hash
+  </button>
+  <button class="tab" onclick="switchTab('url',this)">
+    <span class="ic ic-14"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>URL Check
+  </button>
+  <button class="tab" onclick="switchTab('cipher',this)">
+    <span class="ic ic-14"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>Cipher
+  </button>
+  <button class="tab" onclick="switchTab('about',this)">
+    <span class="ic ic-14"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>About
+  </button>
+</div></div>
+
+<div class="wrap">
+
+<!-- PASSWORD -->
+<div class="panel active" id="panel-password">
+  <div class="sec-head">
+    <h2><span class="ic ic-18"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>Password Strength Analyzer</h2>
+    <p>Real-time analysis with score, criteria checks, and actionable tips.</p>
+  </div>
+  <div class="card">
+    <div class="lbl">Password</div>
+    <div class="irow">
+      <input type="password" id="pwInput" placeholder="Type a password to analyze..." oninput="analyzePassword(this.value)" autocomplete="off">
+      <button class="btn btn-ghost btn-sm" onclick="togglePwVis()" id="visBtn" title="Show / Hide">
+        <span class="ic ic-14"><svg id="eyeIcon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+      </button>
+      <button class="btn btn-ghost btn-sm" onclick="generatePassword()" title="Generate strong password">
+        <span class="ic ic-14"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>Generate
+      </button>
+    </div>
+    <div id="strSec" class="str-sec" style="display:none">
+      <div class="str-lbl-row" style="margin-top:14px">
+        <span style="font-size:12px;color:var(--muted)">Strength</span>
+        <span class="str-txt" id="strTxt"></span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="strBar"></div></div>
+      <div class="chk-grid" id="chkGrid"></div>
+      <div class="score-bar">
+        <div class="score-ring" id="scoreRing">0</div>
+        <div class="score-info"><h3 id="scoreTitle">-</h3><p id="scoreSub">Enter a password above</p></div>
+      </div>
+      <div class="tip-box" id="tipBox"></div>
+    </div>
+  </div>
+</div>
+
+<!-- HASH -->
+<div class="panel" id="panel-hash">
+  <div class="sec-head">
+    <h2><span class="ic ic-18"><svg viewBox="0 0 24 24"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg></span>Hash Generator</h2>
+    <p>Generate cryptographic hashes. Output updates live as you type.</p>
+  </div>
+  <div class="card">
+    <div class="lbl">Algorithm</div>
+    <div class="pills">
+      <button class="pill active" onclick="setAlgo('MD5',this)">MD5</button>
+      <button class="pill" onclick="setAlgo('SHA-1',this)">SHA-1</button>
+      <button class="pill" onclick="setAlgo('SHA-256',this)">SHA-256</button>
+      <button class="pill" onclick="setAlgo('SHA-512',this)">SHA-512</button>
+    </div>
+    <div class="algo-info" id="algoInfo">MD5 - 128-bit output. Fast but not collision-resistant. Legacy use only; avoid for passwords or certificates.</div>
+    <div class="lbl">Input</div>
+    <textarea id="hashInput" placeholder="Type or paste text to hash..." oninput="autoHash()"></textarea>
+    <div class="res-block" id="hashResult">
+      <div class="res-hd">
+        <span class="res-lbl" id="hashLabel">MD5</span>
+        <button class="copy-btn" onclick="copyVal('hashValue',this)"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+      </div>
+      <div class="res-val" id="hashValue"></div>
+    </div>
+  </div>
+</div>
+
+<!-- URL -->
+<div class="panel" id="panel-url">
+  <div class="sec-head">
+    <h2><span class="ic ic-18"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>URL Phishing Checker</h2>
+    <p>Heuristic scan for phishing signals and spoofing patterns.</p>
+  </div>
+  <div class="card">
+    <div class="lbl">URL to Check</div>
+    <input type="text" id="urlInput" placeholder="https://example.com/login" oninput="checkUrl(this.value)" autocomplete="off" spellcheck="false">
+    <div class="sig-list" id="sigList"></div>
+    <div class="verdict" id="verdictBox"></div>
+  </div>
+</div>
+
+<!-- CIPHER -->
+<div class="panel" id="panel-cipher">
+  <div class="sec-head">
+    <h2><span class="ic ic-18"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>Caesar Cipher</h2>
+    <p>Encode, decode, or brute-force all 25 Caesar cipher shifts.</p>
+  </div>
+  <div class="card">
+    <div class="lbl">Message</div>
+    <textarea id="cipherInput" placeholder="Enter text to encode or decode..."></textarea>
+    <div class="shift-row" style="margin-top:14px">
+      <span style="font-size:12px;color:var(--muted)">Shift</span>
+      <div class="shift-ctrl">
+        <button onclick="changeShift(-1)"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+        <div class="shift-val" id="shiftVal">3</div>
+        <button onclick="changeShift(1)"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+      </div>
+      <span class="shift-hint" id="shiftHint">ROT-3</span>
+    </div>
+    <div class="btn-row">
+      <button class="btn" onclick="doCaesar('encode')"><span class="ic ic-14"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>Encode</button>
+      <button class="btn btn-ghost" onclick="doCaesar('decode')"><span class="ic ic-14"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>Decode</button>
+      <button class="btn btn-ghost" onclick="bruteForce()"><span class="ic ic-14"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>Brute Force</button>
+      <button class="btn btn-ghost btn-sm" onclick="clearCipher()"><span class="ic ic-14"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></span>Clear</button>
+    </div>
+    <div class="res-block" id="cipherResult">
+      <div class="res-hd">
+        <span class="res-lbl" id="cipherLabel">Result</span>
+        <button class="copy-btn" onclick="copyVal('cipherValue',this)"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+      </div>
+      <div class="res-val" id="cipherValue"></div>
+    </div>
+    <div class="brute-tbl" id="bruteTable"></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="panel" id="panel-about">
+  <div class="sec-head">
+    <h2><span class="ic ic-18"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>About the Developer</h2>
+    <p>The person behind CyberShield Toolkit.</p>
+  </div>
+
+  <div class="about-hero">
+    <div class="avatar">SJ</div>
+    <div class="about-info">
+      <div class="about-name">Saumil Joshi</div>
+      <div class="about-role"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Cybersecurity Enthusiast</div>
+      <div class="about-meta">
+        <div class="about-meta-row"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>Govt. Polytechnic Gandhinagar</div>
+        <div class="about-meta-row"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Diploma in Information Technology</div>
+        <div class="about-meta-row"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Currently pursuing diploma</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card about-bio">
+    <p><span>Saumil Joshi</span> is an ambitious IT student with a deep passion for <span>cybersecurity</span> and software development. Studying at <span>Govt. Polytechnic Gandhinagar</span>, he consistently explores the intersection of technology and digital security - building practical tools that solve real-world problems.<br><br>This toolkit was built as a hands-on cybersecurity project, combining multiple security concepts into a single, clean, and functional web application. Every feature reflects a genuine curiosity in understanding how attacks work and how to defend against them.</p>
+  </div>
+
+  <div class="about-links">
+    <a class="about-link gh" href="https://github.com/Saumilll" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      GitHub
+    </a>
+    <a class="about-link li" href="https://www.linkedin.com/in/saumiljoshi-gpg-it-dte" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+    <a class="about-link em" href="mailto:joshisaumil297@gmail.com">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Email
+    </a>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-card"><div class="skill-ic gr"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><h4>Cybersecurity</h4><p>Threat analysis, phishing detection, cryptography fundamentals</p></div></div>
+    <div class="skill-card"><div class="skill-ic bl"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><div><h4>Web Development</h4><p>HTML, CSS, JavaScript - building functional and clean interfaces</p></div></div>
+    <div class="skill-card"><div class="skill-ic ye"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div><div><h4>Problem Solving</h4><p>Analytical thinking, algorithm design, practical implementation</p></div></div>
+    <div class="skill-card"><div class="skill-ic re"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div><div><h4>AI Integration</h4><p>Integrating LLMs into security workflows and real-world tools</p></div></div>
+  </div>
+
+  <div class="about-footer">
+    Built with <span>&#9829;</span> by <span>Saumil Joshi</span>
+  </div>
+</div>
+
+</div><!-- end .wrap -->
+
+<div class="toast" id="toast"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span id="toastMsg">Copied!</span></div>
+
+<script>
+function switchTab(name,btn){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById('panel-'+name).classList.add('active');btn.classList.add('active')}
+function showToast(msg){const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=msg||'Copied!';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function copyVal(id,btn){const el=document.getElementById(id);if(!el||!el.textContent.trim())return;navigator.clipboard.writeText(el.textContent.trim()).then(()=>{if(btn){const o=btn.innerHTML;btn.innerHTML=btn.innerHTML.replace(/Copy/,'Copied!');setTimeout(()=>btn.innerHTML=o,1600)}showToast('Copied to clipboard')}).catch(()=>showToast('Copy failed'))}
+
+/* PASSWORD */
+let pwVis=false;
+const EYE_OPEN='<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+const EYE_SHUT='<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>';
+function togglePwVis(){pwVis=!pwVis;document.getElementById('pwInput').type=pwVis?'text':'password';document.getElementById('eyeIcon').innerHTML=pwVis?EYE_SHUT:EYE_OPEN}
+function generatePassword(){const up='ABCDEFGHIJKLMNOPQRSTUVWXYZ',lo='abcdefghijklmnopqrstuvwxyz',di='0123456789',sp='!@#$%^&*()_+-=',all=up+lo+di+sp;let pw=up[Math.floor(Math.random()*26)]+lo[Math.floor(Math.random()*26)]+di[Math.floor(Math.random()*10)]+sp[Math.floor(Math.random()*sp.length)];for(let i=0;i<12;i++)pw+=all[Math.floor(Math.random()*all.length)];pw=pw.split('').sort(()=>Math.random()-.5).join('');const inp=document.getElementById('pwInput');inp.value=pw;inp.type='text';pwVis=true;document.getElementById('eyeIcon').innerHTML=EYE_SHUT;analyzePassword(pw)}
+function analyzePassword(pw){const sec=document.getElementById('strSec');if(!pw){sec.style.display='none';return}sec.style.display='block';const checks=[{label:'8+ characters',pass:pw.length>=8},{label:'12+ characters',pass:pw.length>=12},{label:'Uppercase (A-Z)',pass:/[A-Z]/.test(pw)},{label:'Lowercase (a-z)',pass:/[a-z]/.test(pw)},{label:'Number (0-9)',pass:/[0-9]/.test(pw)},{label:'Special character',pass:/[^A-Za-z0-9]/.test(pw)}];const score=checks.filter(c=>c.pass).length,pct=Math.round((score/checks.length)*100);const lvls=[{label:'Very Weak',color:'#f85149'},{label:'Weak',color:'#ff7b54'},{label:'Fair',color:'#d29922'},{label:'Good',color:'#8ac926'},{label:'Strong',color:'#3fb950'},{label:'Very Strong',color:'#39d353'}];const lvl=lvls[Math.min(score,5)];document.getElementById('strTxt').textContent=lvl.label;document.getElementById('strTxt').style.color=lvl.color;const bar=document.getElementById('strBar');bar.style.width=pct+'%';bar.style.background=lvl.color;const tick='<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';const circ='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/></svg>';document.getElementById('chkGrid').innerHTML=checks.map(c=>`<div class="chk-item ${c.pass?'ok':''}"><span class="chk-ic">${c.pass?tick:circ}</span>${c.label}</div>`).join('');const ring=document.getElementById('scoreRing');ring.textContent=pct;ring.style.borderColor=lvl.color;ring.style.color=lvl.color;document.getElementById('scoreTitle').textContent=lvl.label+' Password';document.getElementById('scoreSub').textContent=score+' of '+checks.length+' criteria met';const common=['password','123456','qwerty','abc123','letmein','admin','welcome','iloveyou'];const tips=[];if(common.some(c=>pw.toLowerCase().includes(c)))tips.push('Warning: Avoid common words or patterns');if(pw.length<8)tips.push('Use at least 8 characters');if(pw.length<12)tips.push('Prefer 12+ characters for better security');if(!/[A-Z]/.test(pw))tips.push('Add uppercase letters (A-Z)');if(!/[0-9]/.test(pw))tips.push('Add numbers (0-9)');if(!/[^A-Za-z0-9]/.test(pw))tips.push('Add special characters (!@#$%)');if(!tips.length)tips.push('Great password - keep it secret and unique.');document.getElementById('tipBox').textContent=tips.join('\n')}
+
+/* HASH */
+let curAlgo='MD5';
+const algoMeta={'MD5':{bits:128,note:'Fast but not collision-resistant. Legacy use only; avoid for passwords or certificates.'},'SHA-1':{bits:160,note:'Deprecated for security uses. Weak against collision attacks. Avoid in new systems.'},'SHA-256':{bits:256,note:'SHA-2 family. Industry standard. Safe for passwords (with salt), digital signatures, TLS.'},'SHA-512':{bits:512,note:'SHA-2 family. Highest strength. Ideal for high-security hashing and HMAC operations.'}};
+function setAlgo(name,btn){curAlgo=name;document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));btn.classList.add('active');const m=algoMeta[name];document.getElementById('algoInfo').textContent=name+' - '+m.bits+'-bit output. '+m.note;document.getElementById('hashLabel').textContent=name;autoHash()}
+async function autoHash(){const text=document.getElementById('hashInput').value,res=document.getElementById('hashResult');if(!text){res.style.display='none';return}let hex='';if(curAlgo==='MD5'){hex=md5(text)}else{try{const algoMap={'SHA-1':'SHA-1','SHA-256':'SHA-256','SHA-512':'SHA-512'},buf=await crypto.subtle.digest(algoMap[curAlgo],new TextEncoder().encode(text));hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('')}catch{hex='Error computing hash'}}document.getElementById('hashValue').textContent=hex;res.style.display='block'}
+function md5(str){function safeAdd(x,y){const l=(x&0xFFFF)+(y&0xFFFF);return((x>>16)+(y>>16)+(l>>16)<<16)|(l&0xFFFF)}function rol(n,c){return(n<<c)|(n>>>(32-c))}function cmn(q,a,b,x,s,t){return safeAdd(rol(safeAdd(safeAdd(a,q),safeAdd(x,t)),s),b)}function ff(a,b,c,d,x,s,t){return cmn((b&c)|((~b)&d),a,b,x,s,t)}function gg(a,b,c,d,x,s,t){return cmn((b&d)|(c&(~d)),a,b,x,s,t)}function hh(a,b,c,d,x,s,t){return cmn(b^c^d,a,b,x,s,t)}function ii(a,b,c,d,x,s,t){return cmn(c^(b|(~d)),a,b,x,s,t)}const m=unescape(encodeURIComponent(str)),l=m.length,w=[];for(let i=0;i<l;i++)w[i>>2]|=m.charCodeAt(i)<<((i%4)*8);w[l>>2]|=0x80<<((l%4)*8);w[(((l+8)>>6)<<4)+14]=l*8;let a=1732584193,b=-271733879,c=-1732584194,d=271733878;for(let i=0;i<w.length;i+=16){const[oa,ob,oc,od]=[a,b,c,d];a=ff(a,b,c,d,w[i],7,-680876936);d=ff(d,a,b,c,w[i+1],12,-389564586);c=ff(c,d,a,b,w[i+2],17,606105819);b=ff(b,c,d,a,w[i+3],22,-1044525330);a=ff(a,b,c,d,w[i+4],7,-176418897);d=ff(d,a,b,c,w[i+5],12,1200080426);c=ff(c,d,a,b,w[i+6],17,-1473231341);b=ff(b,c,d,a,w[i+7],22,-45705983);a=ff(a,b,c,d,w[i+8],7,1770035416);d=ff(d,a,b,c,w[i+9],12,-1958414417);c=ff(c,d,a,b,w[i+10],17,-42063);b=ff(b,c,d,a,w[i+11],22,-1990404162);a=ff(a,b,c,d,w[i+12],7,1804603682);d=ff(d,a,b,c,w[i+13],12,-40341101);c=ff(c,d,a,b,w[i+14],17,-1502002290);b=ff(b,c,d,a,w[i+15],22,1236535329);a=gg(a,b,c,d,w[i+1],5,-165796510);d=gg(d,a,b,c,w[i+6],9,-1069501632);c=gg(c,d,a,b,w[i+11],14,643717713);b=gg(b,c,d,a,w[i],20,-373897302);a=gg(a,b,c,d,w[i+5],5,-701558691);d=gg(d,a,b,c,w[i+10],9,38016083);c=gg(c,d,a,b,w[i+15],14,-660478335);b=gg(b,c,d,a,w[i+4],20,-405537848);a=gg(a,b,c,d,w[i+9],5,568446438);d=gg(d,a,b,c,w[i+14],9,-1019803690);c=gg(c,d,a,b,w[i+3],14,-187363961);b=gg(b,c,d,a,w[i+8],20,1163531501);a=gg(a,b,c,d,w[i+13],5,-1444681467);d=gg(d,a,b,c,w[i+2],9,-51403784);c=gg(c,d,a,b,w[i+7],14,1735328473);b=gg(b,c,d,a,w[i+12],20,-1926607734);a=hh(a,b,c,d,w[i+5],4,-378558);d=hh(d,a,b,c,w[i+8],11,-2022574463);c=hh(c,d,a,b,w[i+11],16,1839030562);b=hh(b,c,d,a,w[i+14],23,-35309556);a=hh(a,b,c,d,w[i+1],4,-1530992060);d=hh(d,a,b,c,w[i+4],11,1272893353);c=hh(c,d,a,b,w[i+7],16,-155497632);b=hh(b,c,d,a,w[i+10],23,-1094730640);a=hh(a,b,c,d,w[i+13],4,681279174);d=hh(d,a,b,c,w[i],11,-358537222);c=hh(c,d,a,b,w[i+3],16,-722521979);b=hh(b,c,d,a,w[i+6],23,76029189);a=hh(a,b,c,d,w[i+9],4,-640364487);d=hh(d,a,b,c,w[i+12],11,-421815835);c=hh(c,d,a,b,w[i+15],16,530742520);b=hh(b,c,d,a,w[i+2],23,-995338651);a=ii(a,b,c,d,w[i],6,-198630844);d=ii(d,a,b,c,w[i+7],10,1126891415);c=ii(c,d,a,b,w[i+14],15,-1416354905);b=ii(b,c,d,a,w[i+5],21,-57434055);a=ii(a,b,c,d,w[i+12],6,1700485571);d=ii(d,a,b,c,w[i+3],10,-1894986606);c=ii(c,d,a,b,w[i+10],15,-1051523);b=ii(b,c,d,a,w[i+1],21,-2054922799);a=ii(a,b,c,d,w[i+8],6,1873313359);d=ii(d,a,b,c,w[i+15],10,-30611744);c=ii(c,d,a,b,w[i+6],15,-1560198380);b=ii(b,c,d,a,w[i+13],21,1309151649);a=ii(a,b,c,d,w[i+4],6,-145523070);d=ii(d,a,b,c,w[i+11],10,-1120210379);c=ii(c,d,a,b,w[i+2],15,718787259);b=ii(b,c,d,a,w[i+9],21,-343485551);a=safeAdd(a,oa);b=safeAdd(b,ob);c=safeAdd(c,oc);d=safeAdd(d,od)}return[a,b,c,d].map(n=>[0,8,16,24].map(s=>((n>>>s)&0xff).toString(16).padStart(2,'0')).join('')).join('')}
+
+/* URL */
+function checkUrl(raw){const list=document.getElementById('sigList'),verd=document.getElementById('verdictBox');if(!raw||raw.trim().length<4){list.innerHTML='';verd.style.display='none';return}const url=raw.trim(),sigs=[];let risk=0;const isHttps=url.startsWith('https://');sigs.push({name:'HTTPS Protocol',cls:isHttps?'b-safe':'b-risky',label:isHttps?'Secure':'Insecure'});if(!isHttps)risk+=2;const hasIP=/^https?:\/\/\d{1,3}(\.\d{1,3}){3}/.test(url);sigs.push({name:'IP as Hostname',cls:hasIP?'b-risky':'b-safe',label:hasIP?'Detected':'None'});if(hasIP)risk+=3;const phishWords=['verify','confirm','account','update','secure','banking','login','signin','password','urgent','suspend','alert'];const found=phishWords.filter(w=>url.toLowerCase().includes(w));sigs.push({name:'Phishing Keywords',cls:found.length>1?'b-risky':found.length===1?'b-warn':'b-safe',label:found.length?found.slice(0,3).join(', '):'None Found'});if(found.length>1)risk+=2;else if(found.length)risk+=1;const hasAt=url.includes('@');sigs.push({name:'@ in URL',cls:hasAt?'b-risky':'b-safe',label:hasAt?'Found':'None'});if(hasAt)risk+=3;const long=url.length>75;sigs.push({name:'URL Length',cls:long?'b-warn':'b-safe',label:url.length+' chars'});if(long)risk+=1;let subLabel='Unknown',subCls='b-neutral';try{const host=new URL(url.startsWith('http')?url:'https://'+url).hostname,parts=host.split('.'),deep=parts.length>3;subLabel=parts.length+' levels';subCls=deep?'b-warn':'b-safe';if(deep)risk+=1}catch{subLabel='Parse error';subCls='b-risky';risk+=1}sigs.push({name:'Subdomain Depth',cls:subCls,label:subLabel});const puny=/xn--/.test(url);sigs.push({name:'Punycode / IDN',cls:puny?'b-risky':'b-safe',label:puny?'Detected':'None'});if(puny)risk+=2;
+const tick='<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
+const cross='<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+const wrn='<svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+list.innerHTML=sigs.map(s=>{const ico=s.cls==='b-safe'?tick:s.cls==='b-risky'?cross:wrn;return`<div class="sig-row"><span class="sig-name">${s.name}</span><span class="badge ${s.cls}">${ico}${s.label}</span></div>`}).join('');
+const shOk='<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>';
+const shBad='<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>';
+const shWrn='<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+let cls2,ico2,msg;if(risk>=6){cls2='v-risky';ico2=shBad;msg='HIGH RISK - Multiple phishing signals. Do not open this URL.'}else if(risk>=3){cls2='v-warn';ico2=shWrn;msg='SUSPICIOUS - Risky patterns found. Verify the source carefully.'}else if(risk>=1){cls2='v-warn';ico2=shWrn;msg='LOW RISK - Minor concerns. Confirm the domain is legitimate.'}else{cls2='v-safe';ico2=shOk;msg='LOOKS CLEAN - No obvious phishing signals detected.'}verd.className='verdict '+cls2;verd.innerHTML=ico2+'<span>'+msg+'</span>';verd.style.display='flex'}
+
+/* CIPHER */
+let cShift=3;
+function changeShift(delta){cShift=((cShift+delta-1+25)%25)+1;document.getElementById('shiftVal').textContent=cShift;document.getElementById('shiftHint').textContent=cShift===13?'ROT-13':'ROT-'+cShift}
+function applyCaesar(text,shift,dir){return text.split('').map(ch=>{if(/[a-z]/.test(ch))return String.fromCharCode(((ch.charCodeAt(0)-97+dir*shift+26*100)%26)+97);if(/[A-Z]/.test(ch))return String.fromCharCode(((ch.charCodeAt(0)-65+dir*shift+26*100)%26)+65);return ch}).join('')}
+function doCaesar(mode){const text=document.getElementById('cipherInput').value;if(!text.trim())return;document.getElementById('bruteTable').style.display='none';const result=applyCaesar(text,cShift,mode==='encode'?1:-1);document.getElementById('cipherLabel').textContent=mode==='encode'?'Encoded (shift +'+cShift+')':'Decoded (shift -'+cShift+')';document.getElementById('cipherValue').textContent=result;document.getElementById('cipherResult').style.display='block'}
+function bruteForce(){const text=document.getElementById('cipherInput').value;if(!text.trim())return;document.getElementById('cipherResult').style.display='none';const tbl=document.getElementById('bruteTable');tbl.innerHTML=Array.from({length:25},(_,i)=>{const s=i+1;return'<div class="brute-row"><span class="brute-sh">Shift '+String(s).padStart(2,'0')+'</span><span class="brute-tx">'+applyCaesar(text,s,-1)+'</span></div>'}).join('');tbl.style.display='block'}
+function clearCipher(){document.getElementById('cipherInput').value='';document.getElementById('cipherResult').style.display='none';document.getElementById('bruteTable').style.display='none'}
+
+</script>
+</body>
+</html>
